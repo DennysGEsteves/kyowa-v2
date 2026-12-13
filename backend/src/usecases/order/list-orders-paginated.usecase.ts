@@ -25,6 +25,7 @@ export class ListOrdersPaginatedUseCase {
 
     return this.orderRepository.findPaginated(
       {
+        sequentialId: query.sequentialId,
         name: query.name,
         createdAtFrom: query.createdAtFrom,
         createdAtTo: query.createdAtTo,

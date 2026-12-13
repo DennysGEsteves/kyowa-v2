@@ -6,6 +6,7 @@ import { PaginatedResult } from '../../../shared/types/pagination';
 export const ORDER_REPOSITORY = Symbol('ORDER_REPOSITORY');
 
 export interface OrderListFilters {
+  sequentialId?: number;
   name?: string;
   createdAtFrom?: string;
   createdAtTo?: string;

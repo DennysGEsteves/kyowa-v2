@@ -26,6 +26,12 @@ export class ListOrdersPaginatedQueryDto {
   limit?: number;
 
   @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  sequentialId?: number;
+
+  @IsOptional()
   @IsString()
   @MaxLength(255)
   name?: string;

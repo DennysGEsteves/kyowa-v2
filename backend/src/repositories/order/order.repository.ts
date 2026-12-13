@@ -154,6 +154,10 @@ export class OrderRepository implements IOrderRepository {
   ): Promise<PaginatedResult<OrderEntity>> {
     const query: FilterQuery<OrderDocument> = {};
 
+    if (filters.sequentialId !== undefined) {
+      query.sequentialId = filters.sequentialId;
+    }
+
     if (filters.name) {
       const normalizedName = toNameFilter(filters.name);
       if (normalizedName) {

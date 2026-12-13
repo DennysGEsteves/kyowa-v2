@@ -20,6 +20,7 @@ import {
 } from "react";
 
 export type OrdersListFilters = {
+  sequentialId?: number;
   name?: string;
   createdAtFrom?: string;
   createdAtTo?: string;
@@ -66,6 +67,7 @@ function FilterGroup({
 
 export function OrdersFilters({ onChange }: OrdersFiltersProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [sequentialId, setSequentialId] = useState("");
   const [name, setName] = useState("");
   const [createdAtFrom, setCreatedAtFrom] = useState("");
   const [createdAtTo, setCreatedAtTo] = useState("");
@@ -79,6 +81,7 @@ export function OrdersFilters({ onChange }: OrdersFiltersProps) {
   const activeFilterCount = useMemo(
     () =>
       [
+        sequentialId,
         name,
         createdAtFrom,
         createdAtTo,
@@ -89,6 +92,7 @@ export function OrdersFilters({ onChange }: OrdersFiltersProps) {
         step,
       ].filter(Boolean).length,
     [
+      sequentialId,
       name,
       createdAtFrom,
       createdAtTo,
@@ -101,6 +105,7 @@ export function OrdersFilters({ onChange }: OrdersFiltersProps) {
   );
 
   const clearFilters = useCallback(() => {
+    setSequentialId("");
     setName("");
     setCreatedAtFrom("");
     setCreatedAtTo("");
@@ -119,7 +124,18 @@ export function OrdersFilters({ onChange }: OrdersFiltersProps) {
         ? parsedStep
         : undefined;
 
+    const parsedSequentialId = sequentialId.trim()
+      ? Number(sequentialId.trim())
+      : undefined;
+    const sequentialIdFilter =
+      parsedSequentialId !== undefined &&
+      Number.isInteger(parsedSequentialId) &&
+      parsedSequentialId > 0
+        ? parsedSequentialId
+        : undefined;
+
     onChange({
+      sequentialId: sequentialIdFilter,
       name: name.trim() || undefined,
       createdAtFrom: parseDateOnlyDdMmYyyyToIso(createdAtFrom) || undefined,
       createdAtTo: parseDateOnlyDdMmYyyyToIso(createdAtTo) || undefined,
@@ -131,6 +147,7 @@ export function OrdersFilters({ onChange }: OrdersFiltersProps) {
       hasActiveFilters: activeFilterCount > 0,
     });
   }, [
+    sequentialId,
     name,
     createdAtFrom,
     createdAtTo,
@@ -166,7 +183,30 @@ export function OrdersFilters({ onChange }: OrdersFiltersProps) {
 
       {isOpen ? (
         <div className="grid gap-3 lg:grid-cols-12 lg:gap-4">
-          <FilterGroup title="Pedido" className="lg:col-span-4">
+          <FilterGroup
+            title="Pedido"
+            className="lg:col-span-4"
+            contentClassName="grid gap-2 sm:grid-cols-2 lg:grid-cols-3"
+          >
+            <div>
+              <label
+                className={filterLabelClass}
+                htmlFor="orders-filter-sequential-id"
+              >
+                ID do pedido
+              </label>
+              <input
+                id="orders-filter-sequential-id"
+                type="number"
+                min={1}
+                step={1}
+                inputMode="numeric"
+                className={formInputClass}
+                value={sequentialId}
+                onChange={(event) => setSequentialId(event.target.value)}
+                placeholder="Ex.: 42"
+              />
+            </div>
             <div>
               <label className={filterLabelClass} htmlFor="orders-filter-name">
                 Produto

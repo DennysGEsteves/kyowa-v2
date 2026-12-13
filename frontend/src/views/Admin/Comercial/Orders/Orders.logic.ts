@@ -34,6 +34,7 @@ export function OrdersLogic() {
     () => ({
       page,
       limit: PAGE_SIZE,
+      sequentialId: listFilters.sequentialId,
       name: listFilters.name,
       createdAtFrom: listFilters.createdAtFrom,
       createdAtTo: listFilters.createdAtTo,

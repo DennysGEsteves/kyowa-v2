@@ -3,6 +3,7 @@ import type { OrderObsItem } from "@entities";
 export type ListOrdersParams = {
   page?: number;
   limit?: number;
+  sequentialId?: number;
   name?: string;
   createdAtFrom?: string;
   createdAtTo?: string;
