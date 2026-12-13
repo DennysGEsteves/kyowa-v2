@@ -1,6 +1,14 @@
 import type { DialogProps } from "./component/Dialog.props";
 import { isAxiosError } from "axios";
 
+let dialogIdSequence = 0;
+
+/** IDs estáveis para keys React ao enfileirar vários erros no mesmo instante. */
+export function allocateDialogId(): string {
+  dialogIdSequence += 1;
+  return `feedback-dialog-${dialogIdSequence}`;
+}
+
 export type FeedbackDialogContent = {
   title: string;
   message: string;
@@ -91,7 +99,7 @@ export function toDialogPropsFromApiError(
   if (!content) return null;
 
   return {
-    id: Date.now(),
+    id: allocateDialogId(),
     ...content,
     onClose,
   };

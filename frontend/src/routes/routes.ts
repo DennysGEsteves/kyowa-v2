@@ -15,6 +15,7 @@ import {
   Stamp,
   Warehouse,
   CircleDollarSign,
+  ClipboardList,
 } from "lucide-react";
 import type { AdminNavItem } from "@/app/(layout)/navigation";
 
@@ -111,6 +112,13 @@ export const routes = {
     new: "/admin/vendas/novo",
     edit: (id: string) => `/admin/vendas/${id}`,
     receipt: (id: string) => `/imprimir/venda/${id}`,
+  },
+  orders: {
+    href: "/admin/pedidos",
+    label: "Pedidos",
+    icon: ClipboardList,
+    new: "/admin/pedidos/novo",
+    edit: (id: string) => `/admin/pedidos/${id}`,
   },
 } as const;
 

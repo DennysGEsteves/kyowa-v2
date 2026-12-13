@@ -9,6 +9,7 @@ import { StockModule } from './controllers/stock/stock.module';
 import { StoreModule } from './controllers/store/store.module';
 import { BudgetModule } from './controllers/budget/budget.module';
 import { SaleModule } from './controllers/sale/sale.module';
+import { OrderModule } from './controllers/order/order.module';
 import { AuthModule } from './controllers/auth/auth.module';
 import { UserModule } from './controllers/user/user.module';
 import { DatabaseModule } from './database/database.module';
@@ -30,6 +31,7 @@ import { RequestMiddleware } from './http/middlewares/request/request-middleware
     StockModule,
     BudgetModule,
     SaleModule,
+    OrderModule,
     ProductsModule,
   ],
   providers: [

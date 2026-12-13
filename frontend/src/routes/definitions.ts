@@ -10,7 +10,8 @@ export type ModuleId =
   | "stock"
   | "budgets"
   | "consignment"
-  | "sales";
+  | "sales"
+  | "orders";
 
 export type UserPermissionModules = {
   CADASTROS?: ModuleId[];
@@ -25,15 +26,15 @@ export const userPermissionModules: Record<
   admin: {
     CADASTROS: ["users", "stores", "providers", "architects", "clients"],
     PRODUTOS: ["products", "stock"],
-    COMERCIAL_VENDAS: ["budgets", "consignment", "sales"],
+    COMERCIAL_VENDAS: ["budgets", "consignment", "sales", "orders"],
   },
   manager: {
     CADASTROS: ["users", "stores", "providers", "architects", "clients"],
     PRODUTOS: ["products", "stock"],
-    COMERCIAL_VENDAS: ["budgets", "consignment", "sales"],
+    COMERCIAL_VENDAS: ["budgets", "consignment", "sales", "orders"],
   },
   sales: {
-    COMERCIAL_VENDAS: ["budgets", "consignment", "sales"],
+    COMERCIAL_VENDAS: ["budgets", "consignment", "sales", "orders"],
   },
   operational: {},
   finance: {},
@@ -50,6 +51,7 @@ const MODULE_PATH_PREFIXES: readonly { module: ModuleId; prefix: string }[] = [
   { module: "budgets", prefix: "/admin/orcamentos" },
   { module: "consignment", prefix: "/admin/consignacao" },
   { module: "sales", prefix: "/admin/vendas" },
+  { module: "orders", prefix: "/admin/pedidos" },
 ];
 
 export type AdminRouteRequirement = ModuleId | "dashboard" | "sealLookup";

@@ -5,6 +5,7 @@ import { ClientsApi } from "./Clients";
 import { ProductLookupsApi } from "./ProductLookups";
 import { ProductsApi } from "./Products";
 import { ProvidersApi } from "./Providers";
+import { OrdersApi } from "./Orders";
 import { SalesApi } from "./Sales";
 import { SealsApi } from "./Seals";
 import { StockApi } from "./Stock";
@@ -20,6 +21,7 @@ export function useApi() {
     productLookupsApi: ProductLookupsApi(),
     productsApi: ProductsApi(),
     providersApi: ProvidersApi(),
+    ordersApi: OrdersApi(),
     salesApi: SalesApi(),
     sealsApi: SealsApi(),
     stockApi: StockApi(),

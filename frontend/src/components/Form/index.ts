@@ -11,6 +11,11 @@ export { FormArchitectAutocomplete } from "./FormArchitectAutocomplete";
 export { FormClientAutocomplete } from "./FormClientAutocomplete";
 export { FormProductAutocomplete } from "./FormProductAutocomplete";
 export { FormSealNumberTags } from "./FormSealNumberTags";
+export { FormTextTags } from "./FormTextTags";
+export {
+  FormProductCategoryFilter,
+  FormProductCategorySelect,
+} from "./FormProductCategorySelect";
 export { FormPhoneInput } from "./FormPhoneInput";
 export { FormAddressFields } from "./FormAddressFields";
 export { FormContactFields } from "./FormContactFields";
